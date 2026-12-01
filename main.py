@@ -15,6 +15,14 @@ Strategy, all integer arithmetic, deterministic, standard library only:
     trailing stop. Catches the multi-hour trends a 24h window holds.
     Core and trend never hold at once (one open position).
   - Long only, one symbol (CBBTC), at most 2 orders per reply.
+  - What was tried and dropped: a regime filter that only dip-buys
+    when the trailing 120-bar return is above -100 bps looked better
+    on the dev window (+$30.52, 5 trades) but collapsed on
+    block-bootstrap resamples (mean -$11.81, 6 of 12 in profit) — it
+    blocks exactly the dip-buys after a drop that make the money. A
+    240-bar max-hold exit also hurt the earlier windows. Both were
+    dropped; the bot as shipped is the plain two-engine version with
+    the trailing stop, which wins on resamples too.
 
 A full-size round trip pays about 26 bps in fees, slippage and impact,
 so every target is sized well above that. Tuned on the frozen 24h dev
